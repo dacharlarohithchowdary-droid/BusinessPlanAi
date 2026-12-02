@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | BusinessPlanAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .dashboard-buttons a,
+        .plan-item a {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .dashboard-buttons a:hover,
+        .plan-item a:hover {
+            background: #1d4ed8;
+        }
+
+        .logout-button {
+            background: #dc2626 !important;
+        }
+
+        .logout-button:hover {
+            background: #b91c1c !important;
+        }
+
+        .plan-item {
+            padding: 18px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .plan-item h3 {
+            margin: 0 0 8px;
+            color: #1e3a8a;
+        }
+
+        .plan-item p {
+            color: #666;
+            margin: 0;
+        }
+
+        .empty-message {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            color: #555;
+        }
+
+        @media(max-width: 600px) {
+            .dashboard-container {
+                margin: 15px auto;
+                padding: 15px;
+            }
+
+            .dashboard-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Welcome Section -->
+        <div class="dashboard-card">
+
+            <h1>Welcome, {{ user.name }}!</h1>
+
+            <p>
+                You have successfully logged in to BusinessPlanAI.
+            </p>
+
+            <h3>Your Dashboard</h3>
+
+            <p>
+                Create AI-powered business plans and manage your
+                previously generated reports.
+            </p>
+
+            <div class="dashboard-buttons">
+
+                <a href="{{ url_for('business_form') }}">
+                    + Create Business Plan
+                </a>
+
+                <a href="{{ url_for('logout') }}"
+                   class="logout-button">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Business Plan History -->
+        <div class="dashboard-card">
+
+            <h2>Your Business Plan History</h2>
+
+            {% if plans %}
+
+                {% for plan in plans %}
+
+                    <div class="plan-item">
+
+                        <div>
+                            <h3>{{ plan["business_name"] }}</h3>
+
+                            <p>
+                                Generated on:
+                                {{ plan["created_at"] }}
+                            </p>
+                        </div>
+
+                        <a href="{{ url_for('view_plan', plan_id=plan['id']) }}">
+                            View Business Plan
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-message">
+                    <p>
+                        You haven't generated any business plans yet.
+                    </p>
+
+                    <p>
+                        Click "Create Business Plan" to generate
+                        your first AI business plan.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Business Plan | Business Plan AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>Business Plan AI</h1>
+
+            <p>Tell us about your business idea.</p>
+
+            <!-- Success and Error Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- Business Idea Form -->
+            <form action="{{ url_for('business_form') }}"
+                  method="POST">
+
+                <label>Business Name</label>
+
+                <input
+                    type="text"
+                    name="business_name"
+                    placeholder="Enter your business name"
+                    required
+                >
+
+                <label>Business Type</label>
+
+                <select name="business_type" required>
+                    <option value="">Select business type</option>
+                    <option value="Startup">Startup</option>
+                    <option value="Small Business">Small Business</option>
+                    <option value="Online Business">Online Business</option>
+                    <option value="Retail Business">Retail Business</option>
+                    <option value="Service Business">Service Business</option>
+                </select>
+
+                <label>Industry</label>
+
+                <input
+                    type="text"
+                    name="industry"
+                    placeholder="Example: Technology, Food, Healthcare"
+                    required
+                >
+
+                <label>Business Location</label>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Enter your city"
+                    required
+                >
+
+                <label>Target Customers</label>
+
+                <textarea
+                    name="target_customers"
+                    placeholder="Who will buy your products or services?"
+                    required
+                ></textarea>
+
+                <label>Initial Investment (₹)</label>
+
+                <input
+                    type="number"
+                    name="investment"
+                    placeholder="Example: 500000"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <label>Describe Your Business Idea</label>
+
+                <textarea
+                    name="description"
+                    placeholder="Explain your business idea in detail..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Generate Business Plan
+                </button>
+
+            </form>
+
+            <p>
+                <a href="{{ url_for('dashboard') }}">
+                    Back to Dashboard
+                </a>
+            </p>
+
+            <p>
+                <a href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

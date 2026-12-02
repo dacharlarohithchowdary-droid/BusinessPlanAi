@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a clear, practical business plan with AI assistance.">
+    <title>Business Plan AI | Turn your idea into a plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a class="brand" href="/" aria-label="Business Plan AI home">
+                <span class="brand-mark">B</span>
+                <span>BusinessPlan<span class="brand-accent">AI</span></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#about">About</a>
+                <a class="button button-outline nav-button" href="{{ url_for('login') }}">Log in</a>
+                <a class="button button-primary nav-button" href="{{ url_for('register') }}">Get started</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR IDEA. A CLEARER PLAN.</span>
+                    <h1>Build your business plan with <span>AI by your side.</span></h1>
+                    <p class="hero-description">
+                        Turn your business idea into an organized first draft.
+                        Explore your audience, map out your strategy, and plan your finances in one place.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button-primary button-large" href="{{ url_for('register') }}">Create your plan <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="hero-note">
+                        <span class="check-icon">✓</span>
+                        A guided starting point for your next business idea
+                    </div>
+                </div>
+
+                <div class="preview-wrap" aria-label="Illustration of a business plan dashboard">
+                    <div class="preview-glow"></div>
+                    <div class="preview-card">
+                        <div class="preview-top">
+                            <div>
+                                <span class="preview-kicker">YOUR WORKSPACE</span>
+                                <h2>Business overview</h2>
+                            </div>
+                            <span class="status-pill"><span></span> Draft preview</span>
+                        </div>
+                        <div class="preview-business">
+                            <div class="business-icon">✳</div>
+                            <div><strong>GreenBite Café</strong><small>Food &amp; beverage · Sample project</small></div>
+                            <span class="more-dots">•••</span>
+                        </div>
+                        <div class="preview-stats">
+                            <div class="stat-box"><small>Initial budget</small><strong>₹2,00,000</strong><span>Example estimate</span></div>
+                            <div class="stat-box"><small>Plan sections</small><strong>08 <em>/ 08</em></strong><span>Draft outline</span></div>
+                        </div>
+                        <div class="preview-section">
+                            <div class="section-heading"><strong>Plan progress</strong><span>Concept preview</span></div>
+                            <div class="progress-track"><span></span></div>
+                            <div class="preview-list">
+                                <div><span class="list-check">✓</span> Business overview <span class="list-state">Added</span></div>
+                                <div><span class="list-check">✓</span> Target customers <span class="list-state">Added</span></div>
+                                <div><span class="list-pending">○</span> Financial assumptions <span class="list-state pending">Review</span></div>
+                            </div>
+                        </div>
+                        <div class="ai-tip"><span class="sparkle">✦</span><p><strong>AI-assisted planning</strong><br>Start with your idea. Refine every section as you learn more.</p></div>
+                    </div>
+                    <div class="floating-note"><span>✦</span> Ideas into action</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-strip">
+            <div class="container trust-inner">
+                <span>MADE TO HELP YOU THINK THROUGH</span>
+                <div><span>◎</span> Your market</div>
+                <div><span>↗</span> Your strategy</div>
+                <div><span>▤</span> Your finances</div>
+                <div><span>✦</span> Your next steps</div>
+            </div>
+        </section>
+
+        <section class="section features-section" id="features">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="eyebrow">PLAN WITH CLARITY</span>
+                    <h2>Everything you need to shape your idea</h2>
+                    <p>A guided workspace to help organize the important parts of a business plan.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card"><div class="feature-icon purple">✦</div><h3>AI plan drafting</h3><p>Turn the details you provide into a structured first draft you can review and improve.</p></article>
+                    <article class="feature-card"><div class="feature-icon green">⌕</div><h3>Market thinking</h3><p>Describe your ideal customers and explore market questions worth researching.</p></article>
+                    <article class="feature-card"><div class="feature-icon orange">▥</div><h3>Financial planning</h3><p>Organize startup costs, expected expenses, revenue assumptions, and estimates.</p></article>
+                    <article class="feature-card"><div class="feature-icon blue">◈</div><h3>SWOT overview</h3><p>Reflect on strengths, weaknesses, opportunities, and potential threats.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section how-section" id="how-it-works">
+            <div class="container how-grid">
+                <div class="section-intro how-intro">
+                    <span class="eyebrow">A SIMPLE PROCESS</span>
+                    <h2>From first thought to first draft</h2>
+                    <p>You bring the business idea. The application helps organize it into useful sections.</p>
+                    <a class="button button-primary" href="{{ url_for('register') }}">Get started <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="steps">
+                    <div class="step"><span class="step-number">01</span><div><h3>Tell us about your idea</h3><p>Share your business type, location, audience, and starting budget.</p></div></div>
+                    <div class="step"><span class="step-number">02</span><div><h3>Generate a first draft</h3><p>AI helps prepare draft sections based on the information you enter.</p></div></div>
+                    <div class="step"><span class="step-number">03</span><div><h3>Review and refine</h3><p>Check assumptions, add real research, and shape the plan for your goals.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="about">
+            <div class="container cta-inner">
+                <div><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h2>Have an idea? Give it a plan.</h2><p>Create a first draft and take the next step with more clarity.</p></div>
+                <a class="button button-light button-large" href="{{ url_for('register') }}">Start planning <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="/"><span class="brand-mark">B</span><span>BusinessPlan<span class="brand-accent">AI</span></span></a>
+            <p>AI-assisted planning. Your research and judgment matter.</p>
+            <span>© 2026 Business Plan AI · Student capstone project</span>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
